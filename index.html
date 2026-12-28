@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سلسلة الخصومات في باك تو باك</title>
+<meta name="author" content="Mohamed Hamed">
+<meta name="claude:search" content="لعبة ساخرة ثنائية الأبعاد بالعربية عن سلسلة الخصومات في صالة مصنع حقن بلاستيك. تتحرك فيها لمعالجة المخالفات وصد الخصم قبل أن يصل إلى مرتب فريق الجودة. The Deduction Domino factory management game.">
+<style>
+:root{--bg:#11191b;--panel:#202c2e;--panel-hi:#2a393a;--ink:#eef0e6;--mute:#a5b6b4;--yellow:#f2c230;--red:#e5484d;--slip:#f4c9cf;color-scheme:dark}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% -20%,#304244 0,transparent 55%),var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif}
+main{width:min(100%,1120px);margin:auto;padding:clamp(10px,2vw,22px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--yellow);letter-spacing:-.03em}
+header small{color:var(--mute);font-size:.78rem}
+#hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#hud div{min-width:0;background:linear-gradient(145deg,var(--panel-hi),var(--panel));padding:8px 12px;border:1px solid #ffffff12;border-bottom:3px solid var(--yellow);border-radius:10px}
+#hud small{display:block;color:var(--mute);font-size:clamp(.7rem,1.5vw,.85rem)}
+#hud b{font-size:clamp(1rem,2.4vw,1.35rem);font-variant-numeric:tabular-nums}
+#chain{display:flex;gap:7px;align-items:center;justify-content:center;margin:0 0 9px;flex-wrap:wrap;color:var(--mute);font-size:clamp(.68rem,1.7vw,.88rem)}
+#chain span{padding:4px 10px;border:1px solid #ffffff20;border-radius:999px;background:var(--panel)}
+#chain span.on{background:var(--red);border-color:var(--red);color:white;box-shadow:0 0 18px #e5484d66}
+#wrap{position:relative}
+canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid #ffffff20;border-radius:14px;background:#44534f;touch-action:manipulation}
+.tap-hint{margin:7px 2px 0;color:var(--mute);font-size:.82rem;text-align:center}
+.tap-hint span{color:var(--yellow)}
+#slip{position:absolute;top:10px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:min(92%,430px);background:var(--slip);color:#2b1518;padding:8px 14px;font-weight:700;text-align:center;border-top:4px dashed #a5434d;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .2s}
+#controls{margin-top:10px}
+#btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+button{min-height:46px;font:inherit;font-weight:700;padding:9px 10px;background:linear-gradient(150deg,var(--panel-hi),var(--panel));color:var(--ink);border:1px solid #ffffff2b;border-radius:10px;cursor:pointer;touch-action:manipulation;transition:transform .12s,border-color .12s,background .12s}
+button:hover{border-color:var(--yellow);background:var(--panel-hi)}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+#over{position:fixed;inset:0;background:#101619ef;backdrop-filter:blur(8px);display:flex;overflow:auto;padding:16px;z-index:5}
+#card{margin:auto;width:min(100%,520px);background:linear-gradient(145deg,#2a393a,var(--panel));padding:clamp(18px,5vw,28px);border:1px solid #ffffff22;border-top:8px solid var(--yellow);border-radius:14px;line-height:1.8;box-shadow:0 24px 80px #0008}
+#card h2{margin-top:0;color:var(--yellow)}
+#card .guide-intro{margin:0;color:var(--mute)}
+#card .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+#card .guide-item{padding:10px 12px;background:#10191a88;border:1px solid #ffffff14;border-radius:10px;font-size:.88rem;line-height:1.6}
+#card .guide-item b{display:block;margin-bottom:3px;color:var(--yellow)}
+#card button{width:100%;margin-top:8px;background:var(--yellow);color:#1b2226;border:0}
+.maker-mark{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:14px auto 2px;padding:8px 14px;border:1px solid #f2c23055;border-radius:999px;background:#11191b80}
+.maker-monogram{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yellow);color:#172022;font-size:.82rem;font-weight:900;letter-spacing:.04em;box-shadow:0 0 16px #f2c23035}
+.maker-name{display:grid;gap:0;text-align:start;line-height:1.35}
+.maker-name small{color:var(--mute);font-size:.68rem}
+.maker-name b{color:var(--ink);font-size:.88rem;letter-spacing:.02em}
+.maker-spark{color:var(--yellow);font-size:1.1rem}
+@media(max-width:700px){
+ main{padding:10px}
+ header{align-items:flex-start}
+ header small{max-width:8em;text-align:left}
+ #hud{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0}
+ #hud div{padding:6px 10px}
+ #chain{gap:4px;margin-bottom:7px}
+ #chain span{padding:4px 7px}
+ #btns{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #btns button{min-height:48px;padding:7px 4px;font-size:.88rem}
+}
+@media(max-width:520px){
+ #card{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto}
+ #card .guide-grid{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:380px){#btns button{font-size:.78rem}#chain{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>سلسلة الخصومات</h1><small>مصنع باك تو باك · وردية الجودة</small></header>
+<div id="hud">
+<div><small>صافي المرتب</small><b id="sal"></b></div>
+<div><small>مؤشر الفضيحة</small><b id="chaos"></b></div>
+<div><small>الوردية</small><b id="time"></b></div>
+<div><small>كومبو الدومينو</small><b id="combo"></b></div>
+</div>
+<div id="chain"><span>المدير</span>←<span>مدير الجودة</span>←<span>مهندسي الجودة</span></div>
+<div id="wrap"><canvas id="c" width="960" height="600" aria-label="خريطة صالة الإنتاج"></canvas><div id="slip" role="status"></div></div>
+<p class="tap-hint"><span>✦</span> اضغط على المخالفة في الخريطة؛ هتتحرك لها وتعالجها تلقائيًا.</p>
+<div id="controls">
+<div id="btns">
+<button id="bE">E عزل ومصادرة</button><button id="bQ">Q توثيق</button><button id="bS">مسافة: صفارة</button><button id="mute">🔊</button><button id="re">إعادة</button>
+</div>
+</div>
+<footer class="maker-mark" aria-label="صانع اللعبة">
+<span class="maker-monogram" aria-hidden="true">MH</span>
+<span class="maker-name"><small>فكرة وتطوير</small><b dir="ltr">Mohamed Hamed</b></span>
+<span class="maker-spark" aria-hidden="true">✦</span>
+</footer>
+</main>
+<div id="over"><div id="card"></div></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d');
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=v=>Math.max(0,Math.min(100,v));
+const LEN=180,QC={x:850,y:520},STAIRS={x:905,y:45},CRUSH={x:95,y:510};
+const machines=[...Array(17)].map((_,i)=>i<9?{x:75+i*90,y:110,n:i+1}:{x:100+(i-9)*95,y:390,n:i+1});
+const tables=[180,370,560,750].map(X=>({x:X,y:250}));
+const KIND={
+food:{i:'🍔',t:'أكل على الترابيزة',w:12,done:'الترابيزة اتنضفت'},
+dirty:{i:'🛢️',t:'مكنة مش متنضفة',w:11,done:'اتعلق عليها Hold'},
+smoke:{i:'🚬',t:'فني بسيجارة',w:16,done:'السيجارة اتصادرت'},
+uni:{i:'🙆',t:'من غير كفر هيد',w:9,done:'لبس اليونيفورم'},
+crush:{i:'🗑️',t:'عبوات في الكسارة',w:14,done:'العبوات اتعزلت'},
+bag:{i:'🛍️',t:'شنطة سايبة',w:8,done:'الشنطة اتشالت'}};
+const ROASTS={
+crush:['المدير شاف علب في الكسارة ← مدير الجودة لبّسها لكم','علبة سليمة طلعت من الكسارة… والمرتب دخل مكانها'],
+bag:['شنطة سايبة؟ دي بقت «قصور رقابي»','الخصم نزل قبل التحقيق'],
+food:['ساندوتش الوردية اتخصم من مرتبك انت','«فين الجودة؟» كانت بتاكل من ربع ساعة… مش انتم'],
+dirty:['المكنة وسخة والخصم نضيف','الصيانة نامت والجودة دفعت'],
+smoke:['الفني دخّن وانت اللي اتحرقت','«إزاي تسيبوه يولّع؟» سؤال موجه للجودة طبعًا'],
+uni:['هو نسي الكاب وانت نسيت المرتب','مدير الجودة: «أنا نبهت عليكم» (ما نبهش)']};
+let G,keys={},muted=false,AC;
+
+function beep(f,d=.1,type='square'){if(muted)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function toast(s){$('slip').textContent=s;$('slip').style.opacity=1;G.toast=3}
+function pop(o,s,c='#fff'){G.pops.push({x:o.x,y:o.y,s,c,l:1.6})}
+
+function reset(){G={run:false,t:0,sal:100,chaos:0,combo:0,best:0,hops:0,blocked:0,v:[],pops:[],bolts:[],p:{x:480,y:320},goal:null,target:null,boss:null,next:8,spawn:1,shield:0,qcd:0,wcd:0,wave:0,stun:0,shake:0,toast:0,cp:1,crush:0,smoke:0,food:0,fixed:0};$('slip').style.opacity=0;hud()}
+
+function spawn(type){
+ type=type||pick(Object.keys(KIND));
+ let s;
+ if(type==='food')s=pick(tables);
+ else if(type==='dirty')s=pick(machines);
+ else if(type==='crush')s={x:rnd(50,160),y:rnd(480,550)};
+ else s={x:rnd(60,900),y:pick([180,320,455])};
+ if(G.v.some(v=>dist(v,s)<40))return;
+ G.v.push({type,x:s.x,y:s.y,age:0,vx:type==='smoke'||type==='uni'?pick([-35,35]):0,seen:false});
+}
+
+function near(r){return G.v.filter(v=>dist(v,G.p)<r).sort((a,b)=>dist(a,G.p)-dist(b,G.p))[0]}
+function act(){
+ if(!G.run)return;
+ const v=near(55);if(!v){pop(G.p,'مفيش حاجة قريبة','#cfd');return}
+ G.v.splice(G.v.indexOf(v),1);G.fixed++;
+ if(v.type==='crush')G.crush++;if(v.type==='smoke')G.smoke++;if(v.type==='food')G.food++;
+ pop(v,'✔ '+KIND[v.type].done,'#8f8');beep(660,.12,'triangle');
+}
+function proof(){
+ if(!G.run||G.qcd>0)return;
+ G.shield=6;G.qcd=13;pop(G.p,'📸 إشعار موثّق','#8cf');beep(880,.15,'sine');
+}
+function whistle(){
+ if(!G.run||G.wcd>0)return;
+ G.wcd=10;G.wave=.6;G.stun=0;beep(1800,.3);
+ for(const v of G.v)if(dist(v,G.p)<150){v.stun=4;if(v.vx)v.vx=Math.abs(v.vx)*(v.x<G.p.x?-1:1)}
+}
+
+function bolt(a,b,done){G.bolts.push({a:{x:a.x,y:a.y},b,t:0,done});beep(220,.2,'sawtooth')}
+function chainOn(n){[...$('chain').children].forEach((e,i)=>e.classList.toggle('on',i===n))}
+function blame(v){
+ chainOn(0);
+ bolt(G.boss,QC,()=>{chainOn(1);G.hops++;pop(QC,'«دي مسؤولية المهندسين»','#fbb');
+  bolt(QC,G.p,()=>{chainOn(2);
+   if(G.shield>0){G.blocked++;G.combo=0;pop(G.p,'🛡️ معايا إثبات!','#8cf');toast('الإشعار الموثّق رجّع الخصم من حيث أتى');beep(990,.2,'sine');return}
+   const d=3+Math.min(G.combo,3);G.combo++;G.best=Math.max(G.best,G.combo);G.sal=clamp(G.sal-d);G.shake=.4;
+   pop(G.p,'-'+d+'٪ خصم','#ff6b6b');toast(pick(ROASTS[v.type]));beep(90,.4);
+  })})
+}
+
+function update(dt){
+ G.t+=dt;const p=G.p;
+ let dx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),dy=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);
+ if(dx||dy){G.goal=G.target=null}
+ else if(G.goal){const g=G.target||G.goal,d=dist(p,g);
+  if(G.target&&d<40){act();G.goal=G.target=null}
+  else if(d<5)G.goal=null;else{dx=(g.x-p.x)/d;dy=(g.y-p.y)/d}}
+ const l=Math.hypot(dx,dy)||1;
+ p.x=Math.max(15,Math.min(945,p.x+dx/l*230*dt));p.y=Math.max(15,Math.min(585,p.y+dy/l*230*dt));
+ for(const k of['shield','qcd','wcd','wave','shake'])G[k]=Math.max(0,G[k]-dt);
+ if(G.toast>0&&(G.toast-=dt)<=0){$('slip').style.opacity=0;chainOn(-1)}
+ if((G.spawn-=dt)<=0){spawn();G.spawn=rnd(2,4)-G.t/LEN}
+ let target=0;
+ for(const v of G.v){
+  target+=KIND[v.type].w;
+  if(v.stun>0){v.stun-=dt;continue}
+  v.age+=dt;
+  if(v.vx){v.x+=v.vx*dt;if(v.x<40||v.x>920){v.vx*=-1;v.x=Math.max(40,Math.min(920,v.x))}}
+  if(v.age>14)G.sal=clamp(G.sal-.09*dt);
+ }
+ G.chaos+=(clamp(target)-G.chaos)*Math.min(1,dt);
+ if(G.chaos>70)G.sal=clamp(G.sal-.25*dt);
+ if(!G.boss&&(G.next-=dt)<=0){
+  if(!G.v.some(v=>v.type==='crush'))spawn('crush');
+  G.boss={x:STAIRS.x,y:STAIRS.y,i:0,n:0,path:[{x:850,y:180},{x:480,y:180},{x:120,y:320},{x:110,y:470},{x:500,y:460},{x:850,y:320},STAIRS]};
+  toast('⚠️ المدير نازل على السلم!');beep(330,.5,'triangle');
+ }
+ const b=G.boss;
+ if(b){const g=b.path[b.i],d=dist(b,g),s=125*dt;
+  if(d<=s){b.x=g.x;b.y=g.y;if(++b.i>=b.path.length){G.boss=null;G.next=rnd(9,15)}}
+  else{b.x+=(g.x-b.x)/d*s;b.y+=(g.y-b.y)/d*s}
+  if(G.boss&&b.n<3&&!G.bolts.length){
+   const v=G.v.find(v=>!v.seen&&dist(v,b)<115);
+   if(v){v.seen=true;b.n++;pop(b,v.type==='crush'?'مين رمى العلبة السليمة دي؟!':'إيه ده؟!','#ffd34d');blame(v)}
+  }
+ }
+ for(const o of[...G.bolts]){const to=o.b;o.t+=dt*1.3;if(o.t>=1){G.bolts.splice(G.bolts.indexOf(o),1);o.done()}else o.b=to}
+ G.pops=G.pops.filter(o=>(o.l-=dt)>0);
+ if(G.cp<4&&G.t>=LEN*G.cp/4){
+  const n=G.v.length;G.cp++;
+  if(n){const d=Math.min(8,n*2);G.sal=clamp(G.sal-d);toast(`تسليم وردية: ${n} مخالفات مفتوحة، خصم ${d}٪`)}
+  else{G.sal=clamp(G.sal+4);toast('تسليم وردية نضيف! حافز 4٪ (حدث تاريخي)')}
+ }
+ if(G.t>=LEN||G.sal<=0)end();
+ hud();
+}
+
+function hud(){
+ $('sal').textContent=Math.round(G.sal)+'٪';$('chaos').textContent=Math.round(G.chaos)+'٪';
+ $('sal').style.color=G.sal<40?'#ff6b6b':'';$('chaos').style.color=G.chaos>70?'#ff6b6b':'';
+ const m=480+Math.min(G.t,LEN)/LEN*480;
+ $('time').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60|0).padStart(2,'0');
+ $('combo').textContent='×'+G.combo;
+ $('bQ').textContent=G.qcd>0?'توثيق '+Math.ceil(G.qcd):'Q توثيق';
+ $('bS').textContent=G.wcd>0?'صفارة '+Math.ceil(G.wcd):'مسافة: صفارة';
+}
+
+function box(X,Y,w,h,c,s){x.fillStyle=c;x.fillRect(X-w/2,Y-h/2,w,h);if(s)text(s,X,Y,13)}
+function text(s,X,Y,n=16,c='#fff'){x.font=`bold ${n}px Tahoma,sans-serif`;x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(s,X,Y)}
+function dot(o,c,icon,label){x.beginPath();x.arc(o.x,o.y,16,0,7);x.fillStyle=c;x.fill();text(icon,o.x,o.y,19);if(label)text(label,o.x,o.y+27,12)}
+function draw(){
+ x.save();x.clearRect(0,0,960,600);
+ if(G.shake&&!matchMedia('(prefers-reduced-motion:reduce)').matches)x.translate(rnd(-8,8),rnd(-8,8));
+ x.fillStyle='#44534f';x.fillRect(0,0,960,600);
+ x.strokeStyle='#f2c230';x.lineWidth=3;x.setLineDash([18,10]);
+ for(const y of[180,320,455]){x.strokeRect(20,y-26,920,52)}x.setLineDash([]);
+ for(const m of machines){box(m.x,m.y,68,54,'#263137');box(m.x,m.y-20,68,8,'#e07b2a');text('مكنة '+m.n,m.x,m.y+5,13)}
+ for(const t of tables)box(t.x,t.y,110,46,'#a98f6b','ترابيزة فحص');
+ box(CRUSH.x,515,150,110,'#5b3034');text('♻️ الكسارة',95,472);
+ box(QC.x,525,150,70,'#2f5d73');text('مكتب مدير الجودة',850,505,14);text('👔',850,535,24);
+ for(let i=0;i<6;i++)box(910,15+i*12,80-i*6,8,'#bbb');text('سلم الإدارة',825,30,13);
+ for(const v of G.v){
+  dot(v,v.age>14?'#e5484d':v.stun>0?'#6aa':'#1b2226',KIND[v.type].i,KIND[v.type].t);
+  if(v.type==='smoke'){x.fillStyle='#ddd5';for(let i=1;i<4;i++){x.beginPath();x.arc(v.x+Math.sin(G.t*3+i)*6,v.y-14-i*11,4+i*2,0,7);x.fill()}}
+ }
+  if(G.target){x.strokeStyle='#f2c230';x.lineWidth=3;x.setLineDash([7,5]);x.beginPath();x.arc(G.target.x,G.target.y,25+Math.sin(G.t*6)*2,0,Math.PI*2);x.stroke();x.setLineDash([])}
+ if(G.boss)dot(G.boss,'#e5484d','🤵','مدير المصنع');
+ dot(G.p,'#f2c230','👷','انت');
+ if(G.shield){x.strokeStyle='#8cf';x.lineWidth=4;x.beginPath();x.arc(G.p.x,G.p.y,25,0,7);x.stroke()}
+ if(G.wave){x.strokeStyle='#fff';x.beginPath();x.arc(G.p.x,G.p.y,(.6-G.wave)*250,0,7);x.stroke()}
+ for(const o of G.bolts){
+  const at=k=>({x:o.a.x+(o.b.x-o.a.x)*k,y:o.a.y+(o.b.y-o.a.y)*k});
+  x.strokeStyle='#ff4040';x.lineWidth=5;x.beginPath();
+  for(let i=0;i<=6;i++){const q=at(Math.max(0,o.t-.3)+Math.min(o.t,.3)*i/6),j=Math.sin(G.t*35+i*12)*7;x.lineTo(q.x+j,q.y-j)}
+  x.stroke();const h=at(o.t);text('⚡',h.x,h.y,30);
+ }
+ for(const o of G.pops)text(o.s,Math.max(100,Math.min(860,o.x)),o.y-25-(1.6-o.l)*25,17,o.c);
+ x.restore();
+}
+
+function end(){
+ G.run=false;const s=Math.round(G.sal);
+ const [t,d]=s>=75?['🏆 أسطورة الصالة','خلصت الوردية ومرتبك تقريبًا سليم. الإدارة بتحقق إزاي.']:s>=40?['😮‍💨 ناجي بخصم رمزي','«رمزي» حسب تعريف الإدارة للرموز.']:['💸 مديونية للمصنع','المطلوب منك تيجي بكرة وتدفع.'];
+ show(`<h2>${t}</h2><p>${d}</p><p>صافي المرتب: <b>${s}٪</b><br>حوادث كسارة لحقتها: <b>${G.crush}</b><br>مدخنين اتمسكوا: <b>${G.smoke}</b><br>ترابيزات اتنضفت: <b>${G.food}</b><br>إجمالي المخالفات المعالجة: <b>${G.fixed}</b><br>تمريرات مدير الجودة: <b>${G.hops}</b><br>خصومات صدّها التوثيق: <b>${G.blocked}</b><br>أطول دومينو: <b>×${G.best}</b></p>`,'وردية جديدة');
+}
+function show(html,label){$('card').innerHTML=html+`<button id="go">${label}</button><div class="maker-mark" aria-label="صانع اللعبة"><span class="maker-monogram" aria-hidden="true">MH</span><span class="maker-name"><small>فكرة وتطوير</small><b dir="ltr">Mohamed Hamed</b></span><span class="maker-spark" aria-hidden="true">✦</span></div>`;$('over').style.display='flex';$('go').onclick=start;$('go').focus()}
+function start(){reset();G.run=true;keys={};last=null;$('over').style.display='none';chainOn(-1);if(document.activeElement)document.activeElement.blur();for(const t of['food','crush','dirty'])spawn(t);requestAnimationFrame(loop)}
+
+addEventListener('keydown',e=>{
+ if(!G.run)return;keys[e.code]=true;
+ if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();
+ if(!e.repeat){if(e.code==='KeyE')act();if(e.code==='KeyQ')proof();if(e.code==='Space')whistle()}
+});
+addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('blur',()=>keys={});
+cv.onpointerdown=e=>{
+ const r=cv.getBoundingClientRect(),q={x:(e.clientX-r.left)*960/r.width,y:(e.clientY-r.top)*600/r.height};
+ const hitRadius=e.pointerType==='touch'?95:35;
+ G.target=G.v.filter(v=>dist(v,q)<hitRadius).sort((a,b)=>dist(a,q)-dist(b,q))[0]||null;
+ G.goal=G.target?{x:G.target.x,y:G.target.y}:q;
+ if(G.target)toast('رايح أتعامل مع المخالفة المحددة');
+};
+for(const[id,f]of[['bE',act],['bQ',proof],['bS',whistle]])$(id).onclick=e=>{f();e.currentTarget.blur()};
+$('mute').onclick=e=>{muted=!muted;e.currentTarget.textContent=muted?'🔇':'🔊';e.currentTarget.blur()};
+$('re').onclick=start;
+let last=null;
+function resizeCanvas(){const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(960*dpr),h=Math.round(600*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;x.setTransform(dpr,0,0,dpr,0,0);if(!G.run)draw()}}
+addEventListener('resize',resizeCanvas,{passive:true});
+function loop(ts){const dt=last===null?0:Math.min(.05,(ts-last)/1000);last=ts;if(G.run&&G.target&&!G.v.includes(G.target))G.target=G.goal=null;if(G.run){update(dt);draw();if(G.run)requestAnimationFrame(loop)}}
+reset();
+resizeCanvas();
+show(`<h2>قبل ما تبدأ الوردية</h2>
+<p class="guide-intro">إنت فرد في فريق الجودة بمصنع باك تو باك. المدير بيكتشف المخالفات، ومدير الجودة بيحوّلها لكم؛ لو وصلت لك، مرتبك هو اللي بيتخصم منه! حافظ على أكبر صافي مرتب لحد نهاية الوردية، ومدتها ٣ دقايق.</p>
+<div class="guide-grid">
+<div class="guide-item"><b>🎯 هدفك</b>عالج أكبر عدد من المخالفات قبل ما تتراكم، وامنع الخصومات قدر الإمكان.</div>
+<div class="guide-item"><b>📱 الحركة</b>على الموبايل اضغط على المخالفة في الخريطة؛ هتتحرك لها وتعالجها تلقائيًا. على الكمبيوتر استخدم WASD أو الأسهم.</div>
+<div class="guide-item"><b>🧰 عزل ومصادرة · E</b>عالج المخالفة الأقرب إليك لما تكون جنبها.</div>
+<div class="guide-item"><b>📸 توثيق · Q</b>فعّل درع الإثبات لمدة ٦ ثوانٍ لصدّ الخصم القادم.</div>
+<div class="guide-item"><b>📣 صفارة · مسافة</b>جمّد المخالفات القريبة منك ٤ ثوانٍ؛ استخدمها وقت الزحمة.</div>
+</div>`,'ابدأ الوردية');
+draw();
+</script>
+</body>
+</html>
